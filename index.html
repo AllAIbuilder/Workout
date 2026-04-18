@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>⚔️ Roman Warrior</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&display=swap');
+:root{
+  --bg:#0a0a0a;--bg2:#131313;--bg3:#1a1a1a;--bg4:#222;
+  --gold:#c9a227;--gold2:#e8c547;--red:#8b1a1a;--red2:#a52020;
+  --text:#f0ebe0;--sub:#7a7060;--border:#252520;
+  --green:#4a8c5c;--orange:#c07a30;--blue:#3a6080;
+  --font-display:'Cinzel',serif;--font-body:'Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font-body);overflow-x:hidden}
+body{max-width:430px;margin:0 auto;min-height:100vh;padding-bottom:76px;position:relative}
+body::before{content:'';position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100%;background:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(139,26,26,.15),transparent);pointer-events:none;z-index:0}
+
+/* SETUP */
+#setup{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:28px;background:var(--bg);position:relative;z-index:1}
+.setup-emblem{text-align:center;font-size:64px;margin-bottom:12px;filter:drop-shadow(0 0 20px rgba(201,162,39,.4))}
+.setup-h1{font-family:var(--font-display);font-size:26px;color:var(--gold);text-align:center;letter-spacing:4px;margin-bottom:6px}
+.setup-h2{font-family:var(--font-display);font-size:11px;color:var(--sub);text-align:center;letter-spacing:6px;text-transform:uppercase;margin-bottom:32px}
+.setup-divider{height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:20px 0}
+.s-lbl{font-size:10px;color:var(--sub);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;display:block;font-weight:600}
+.s-inp{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:13px 14px;font-size:15px;font-family:var(--font-body);margin-bottom:16px;transition:border-color .2s}
+.s-inp:focus{border-color:var(--gold);outline:none;background:var(--bg4)}
+.s-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.s-grid .s-inp{margin-bottom:0}
+
+/* HEADER */
+#hdr{position:sticky;top:0;z-index:100;background:rgba(10,10,10,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.hdr-l{display:flex;flex-direction:column;gap:2px}
+.hdr-title{font-family:var(--font-display);font-size:14px;color:var(--gold);letter-spacing:3px}
+.hdr-sub{font-size:10px;color:var(--sub);letter-spacing:.5px}
+.hdr-week{font-family:var(--font-display);font-size:13px;color:var(--sub);background:var(--bg3);border:1px solid var(--border);padding:4px 10px;border-radius:20px}
+
+/* NAV */
+#nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:rgba(13,13,13,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border);display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom)}
+.ni{flex:1;padding:10px 0 8px;display:flex;flex-direction:column;align-items:center;gap:2px;border:none;background:none;color:var(--sub);font-size:8.5px;cursor:pointer;letter-spacing:.8px;text-transform:uppercase;font-family:var(--font-body);font-weight:600;transition:color .15s}
+.ni .ico{font-size:20px;line-height:1}
+.ni.active{color:var(--gold)}
+
+/* PAGES */
+.page{display:none;padding:14px 16px;position:relative;z-index:1}
+.page.active{display:block}
+.pg-title{font-family:var(--font-display);font-size:18px;color:var(--text);margin-bottom:16px;letter-spacing:1px}
+
+/* CARDS */
+.card{background:var(--bg3);border-radius:14px;padding:15px;margin-bottom:11px;border:1px solid var(--border)}
+.card-lbl{font-size:9.5px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+
+/* BUTTONS */
+.btn{width:100%;padding:15px;border-radius:12px;border:none;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s;letter-spacing:1px;font-family:var(--font-body);text-transform:uppercase}
+.btn:active{transform:scale(.98);opacity:.85}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000}
+.btn-red{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-green{background:var(--green);color:#fff}
+.btn-sm{padding:9px 14px;width:auto;font-size:11px;border-radius:8px}
+
+/* WOD HERO */
+.wod-hero{background:linear-gradient(135deg,rgba(30,8,8,.9),rgba(20,16,5,.9));border:1px solid rgba(201,162,39,.3);border-radius:16px;padding:20px;margin-bottom:13px;position:relative;overflow:hidden}
+.wod-hero::before{content:'';position:absolute;top:0;right:0;width:120px;height:120px;background:radial-gradient(circle,rgba(201,162,39,.08),transparent);pointer-events:none}
+.wod-phase{font-size:9px;color:var(--gold);text-transform:uppercase;letter-spacing:2.5px;margin-bottom:8px;font-weight:700}
+.wod-name{font-family:var(--font-display);font-size:19px;color:var(--text);margin-bottom:10px;line-height:1.2}
+.wod-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{padding:3px 10px;border-radius:20px;font-size:9.5px;font-weight:700;letter-spacing:.5px}
+.b-str{background:rgba(139,26,26,.25);color:#e07070;border:1px solid rgba(139,26,26,.4)}
+.b-met{background:rgba(201,162,39,.15);color:var(--gold);border:1px solid rgba(201,162,39,.3)}
+.b-out{background:rgba(74,140,92,.2);color:#7ec890;border:1px solid rgba(74,140,92,.3)}
+.b-del{background:rgba(58,96,128,.2);color:#7ab0d0;border:1px solid rgba(58,96,128,.3)}
+
+/* EXERCISE CARD */
+.ex-card{background:var(--bg2);border-radius:12px;padding:13px;margin-bottom:9px;border:1px solid var(--border);transition:border-color .2s}
+.ex-card.done{border-color:rgba(74,140,92,.5);opacity:.65}
+.ex-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px}
+.ex-name{font-size:15px;font-weight:600;color:var(--text);line-height:1.2}
+.ex-done-tag{font-size:9px;background:var(--green);color:#fff;padding:2px 8px;border-radius:10px;font-weight:700;white-space:nowrap;margin-left:6px;flex-shrink:0}
+.ex-target{font-size:12px;color:var(--gold);margin-bottom:4px;font-weight:600}
+.ex-load{font-size:11.5px;color:var(--sub);margin-bottom:8px;background:rgba(201,162,39,.05);border-left:2px solid rgba(201,162,39,.3);padding:6px 10px;border-radius:0 6px 6px 0;line-height:1.6}
+.ex-note{font-size:10.5px;color:var(--orange);margin-bottom:10px;line-height:1.5;display:flex;gap:5px}
+
+/* SET LOG TABLE */
+.st{width:100%;border-collapse:collapse}
+.st th{font-size:8.5px;color:var(--sub);text-transform:uppercase;text-align:center;padding:3px 2px;letter-spacing:.8px;font-weight:700}
+.st td{padding:4px 2px;text-align:center}
+.sn{font-size:11px;color:var(--sub);font-weight:700;width:28px}
+.si{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 3px;font-size:13px;text-align:center;width:100%;font-family:var(--font-body);transition:border-color .15s}
+.si:focus{border-color:var(--gold);outline:none}
+.si::placeholder{font-size:10px;color:var(--border)}
+.sc{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);background:none;color:var(--sub);font-size:14px;cursor:pointer;margin:0 auto;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.sc.done{background:var(--green);border-color:var(--green);color:#fff}
+
+/* WOD TEXT */
+.wod-txt{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:13px;font-size:12.5px;line-height:2;color:var(--sub);white-space:pre-line;margin-bottom:11px;font-family:var(--font-body)}
+
+/* WARMUP */
+.wu-box{background:rgba(201,162,39,.05);border-left:3px solid var(--gold);padding:10px 13px;border-radius:0 8px 8px 0;font-size:11.5px;color:var(--sub);margin-bottom:13px;line-height:1.7}
+
+/* STATS */
+.stats-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.s-box{background:var(--bg3);border-radius:12px;padding:13px 8px;text-align:center;border:1px solid var(--border)}
+.s-val{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--gold)}
+.s-lbl2{font-size:9px;color:var(--sub);text-transform:uppercase;letter-spacing:.8px;margin-top:3px;font-weight:600}
+
+/* HISTORY */
+.hi{background:var(--bg3);border-radius:12px;padding:13px;margin-bottom:9px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.hi-name{font-size:13.5px;font-weight:600;margin-bottom:3px}
+.hi-date{font-size:10.5px;color:var(--sub)}
+.hi-score{font-size:11px;color:var(--gold);margin-top:2px}
+
+/* PROGRESS BAR */
+.pb-wrap{height:5px;background:var(--bg2);border-radius:3px;overflow:hidden;margin:7px 0}
+.pb-fill{height:100%;border-radius:3px;transition:width .3s}
+
+/* PHASE PILL */
+.phase-pill{display:inline-block;padding:4px 12px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.5px;font-family:var(--font-display)}
+
+/* PHASE CARDS */
+.ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.ph-card{background:var(--bg3);border-radius:12px;padding:13px;border:2px solid var(--border);cursor:pointer;transition:border-color .15s}
+.ph-card.cur{border-color:var(--gold)}
+.ph-num{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:5px}
+.ph-name{font-family:var(--font-display);font-size:12px;margin-bottom:3px}
+.ph-wks{font-size:10px;color:var(--sub)}
+
+/* FORM */
+.fg{margin-bottom:14px}
+.fl{font-size:10px;color:var(--sub);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;display:block;font-weight:600}
+.fi{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:12px;font-size:14px;font-family:var(--font-body);transition:border-color .15s}
+.fi:focus{border-color:var(--gold);outline:none}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+/* MOOD */
+.mood-row{display:flex;gap:7px}
+.mood-btn{flex:1;padding:10px 4px;border-radius:8px;border:2px solid var(--border);background:none;font-size:22px;cursor:pointer;transition:all .15s;text-align:center}
+.mood-btn.sel{border-color:var(--gold);background:rgba(201,162,39,.1)}
+
+/* TIMER */
+.timer-big{font-family:var(--font-display);font-size:52px;font-weight:700;color:var(--gold);text-align:center;letter-spacing:6px;font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(201,162,39,.4)}
+
+/* INJURY ALERT */
+.inj{background:rgba(192,122,48,.07);border:1px solid rgba(192,122,48,.2);border-radius:10px;padding:10px 13px;font-size:11px;color:var(--orange);margin-bottom:12px;line-height:1.6}
+
+/* SEC HEADER */
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.st-title{font-size:10px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:1.5px}
+
+/* LIFT ROW */
+.lr{display:flex;align-items:center;padding:11px 0;border-bottom:1px solid var(--border)}
+.lr:last-child{border-bottom:0}
+.ln{flex:1;font-size:13.5px}
+.lv{font-family:var(--font-display);font-size:19px;color:var(--gold);text-align:right}
+.lt{font-size:10px;color:var(--sub);text-align:right}
+
+/* EMPTY */
+.empty{text-align:center;padding:44px 20px;color:var(--sub)}
+.empty-ico{font-size:48px;margin-bottom:12px}
+
+/* SECTION SEP */
+.sep{height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);margin:16px 0}
+
+/* SCALING NOTE */
+.scale-note{background:rgba(58,96,128,.1);border:1px solid rgba(58,96,128,.2);border-radius:8px;padding:9px 12px;font-size:11px;color:#7ab0d0;margin-bottom:10px;line-height:1.5}
+
+/* WORKOUT STICKY HEADER */
+.wk-sticky{position:sticky;top:0;background:rgba(10,10,10,.97);backdrop-filter:blur(10px);padding:10px 16px 8px;z-index:50;border-bottom:1px solid var(--border);margin:0 -16px 14px}
+.wk-timer-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.elapsed-timer{font-family:var(--font-display);font-size:20px;color:var(--gold);letter-spacing:3px;font-variant-numeric:tabular-nums}
+.wk-name{font-size:13px;font-weight:600;color:var(--sub)}
+
+/* BENCHMARK TABLE */
+.bm-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)}
+.bm-row:last-child{border-bottom:0}
+.bm-name{font-size:13px;font-weight:600}
+.bm-val{font-size:12px;color:var(--gold);font-weight:700}
+
+/* SCROLL LOCK HELPER */
+.scroll-area{overflow-y:auto;-webkit-overflow-scrolling:touch}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ SETUP ═══════════════════════════════ -->
+<div id="setup">
+  <div class="setup-emblem">⚔️</div>
+  <div class="setup-h1">ROMAN WARRIOR</div>
+  <div class="setup-h2">XII Month Program</div>
+  <div class="setup-divider"></div>
+
+  <label class="s-lbl">Program Start Date</label>
+  <input type="date" id="sDate" class="s-inp">
+
+  <div style="margin-bottom:20px">
+    <label class="s-lbl">Known 1RM Maxes (kg) — used for load guidance</label>
+    <div class="s-grid">
+      <div>
+        <label class="s-lbl" style="margin-bottom:4px">Squat</label>
+        <input type="number" id="rmSq" placeholder="120" class="s-inp">
+      </div>
+      <div>
+        <label class="s-lbl" style="margin-bottom:4px">Bench</label>
+        <input type="number" id="rmBe" placeholder="110" class="s-inp">
+      </div>
+      <div>
+        <label class="s-lbl" style="margin-bottom:4px">Deadlift</label>
+        <input type="number" id="rmDL" placeholder="150" class="s-inp">
+      </div>
+      <div>
+        <label class="s-lbl" style="margin-bottom:4px">OHP</label>
+        <input type="number" id="rmOH" placeholder="48" class="s-inp">
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-gold" onclick="doSetup()">BEGIN THE MARCH ⚔️</button>
+  <p style="font-size:10.5px;color:var(--sub);text-align:center;margin-top:12px;line-height:1.6">All data stored locally on your device.<br>Works fully offline.</p>
+</div>
+
+<!-- ═══════════════════════════════ MAIN APP ═══════════════════════════════ -->
+<div id="app" style="display:none">
+
+  <div id="hdr">
+    <div class="hdr-l">
+      <div class="hdr-title">ROMAN WARRIOR</div>
+      <div class="hdr-sub" id="hSub">Loading...</div>
+    </div>
+    <div class="hdr-week" id="hWeek">W1</div>
+  </div>
+
+  <!-- TODAY -->
+  <div id="pToday" class="page active">
+    <div class="inj">⚠️ <strong>Daily focus:</strong> Right knee → drive knees over toes every squat rep. Right lat → consciously initiate before all pulls. Core braced on every working set.</div>
+    <div class="sh"><span class="st-title">Today's Mission</span><span id="tDate" style="font-size:10px;color:var(--sub)"></span></div>
+    <div id="todayCard"></div>
+    <button class="btn btn-gold" id="startBtn" onclick="openWorkout()" style="margin-bottom:16px">START WORKOUT ⚔️</button>
+    <div class="sh"><span class="st-title">Recent Sessions</span><span style="font-size:10.5px;color:var(--gold);cursor:pointer" onclick="showNav('history')">View All</span></div>
+    <div id="recentSess"></div>
+    <div class="sh" style="margin-top:8px"><span class="st-title">Phase Progress</span></div>
+    <div id="phaseProg"></div>
+  </div>
+
+  <!-- ACTIVE WORKOUT -->
+  <div id="pWorkout" class="page">
+    <div id="wkContent"></div>
+  </div>
+
+  <!-- PROGRAM -->
+  <div id="pProgram" class="page">
+    <div class="pg-title">The 52-Week Plan</div>
+    <div id="progContent"></div>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="pHistory" class="page">
+    <div class="pg-title">Battle History</div>
+    <div id="histContent"></div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div id="pProgress" class="page">
+    <div class="pg-title">Strength Progress</div>
+    <div id="progPg"></div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="pSettings" class="page">
+    <div class="pg-title">Settings</div>
+    <div id="settPg"></div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div id="nav">
+    <button class="ni active" id="nToday" onclick="showNav('today')"><span class="ico">🏠</span>Today</button>
+    <button class="ni" id="nProgram" onclick="showNav('program')"><span class="ico">📋</span>Program</button>
+    <button class="ni" id="nHistory" onclick="showNav('history')"><span class="ico">📜</span>History</button>
+    <button class="ni" id="nProgress" onclick="showNav('progress')"><span class="ico">📈</span>Progress</button>
+    <button class="ni" id="nSettings" onclick="showNav('settings')"><span class="ico">⚙️</span>Settings</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ══════════════════════════════════════════════════════
+   PROGRAM DATA — 52 WEEKS
+══════════════════════════════════════════════════════ */
+const P = {
+phases:[
+  {id:1,name:"PHASE I: FOUNDATION",short:"Foundation",weeks:[1,8],color:"#8b1a1a",
+   desc:"Rebuild movement patterns. Technique first. Light to moderate loads. 4 gym days only.",
+   tagline:"March before you charge."},
+  {id:2,name:"PHASE II: BUILD",short:"Build",weeks:[9,18],color:"#c9a227",
+   desc:"Heavier loads. Outdoor sessions begin (Week 9+). CrossFit complexity increases.",
+   tagline:"The legion grows stronger."},
+  {id:3,name:"PHASE III: DEVELOPMENT",short:"Development",weeks:[19,34],color:"#3a6080",
+   desc:"Olympic lift introduction. High intensity. Complex WODs. Strength near prior maxes.",
+   tagline:"Steel your body for war."},
+  {id:4,name:"PHASE IV: PEAK",short:"Peak",weeks:[35,52],color:"#4a8c5c",
+   desc:"Maximum output. Benchmark retesting. Hero WODs. Peak performance.",
+   tagline:"You are the weapon."}
+],
+workouts:{
+"P1_SL_A":{
+  name:"Strength: Squat Foundation",type:"strength",phase:1,duration:"50-55 min",
+  warmup:"5 min bike/row → leg swings ×20 → hip 90/90 45s each → 10 goblet squats",
+  exercises:[
+    {name:"Back Squat",sets:4,reps:"5",load:"W1:50kg | W2:55kg | W3:60kg | W4:65kg",note:"⚠️ RIGHT KNEE: Drive both knees out over toes. Never let right cave in."},
+    {name:"Romanian Deadlift",sets:3,reps:"8",load:"W1:40kg | W2:45kg | W3:50kg | W4:55kg",note:"Hip hinge only. Bar slides down thighs. Feel hamstrings load fully."},
+    {name:"Single-leg RDL (right leg first)",sets:3,reps:"10 ea",load:"DB 8-12kg each hand",note:"⚠️ RIGHT LAT: Feel right lat brace as you hinge. Rehab priority."},
+    {name:"Goblet Squat — 2s pause",sets:3,reps:"10",load:"KB 16-20kg",note:"Pause at bottom. Actively drive both knees out. Right knee especially."},
+    {name:"Plank Hold",sets:3,reps:"45 sec",load:"Bodyweight",note:"CORE: Squeeze glutes + abs hard. Hips level — no sagging."},
+    {name:"Dead Bug",sets:3,reps:"10 ea",load:"Bodyweight",note:"Lower back stays glued to floor the whole time. Controlled breathing."}
+  ]
+},
+"P1_SU_A":{
+  name:"Strength: Push + Pull Foundation",type:"strength",phase:1,duration:"50-55 min",
+  warmup:"5 min row → shoulder CARs ×10 each → band pull-aparts ×20 → 10 push-ups",
+  exercises:[
+    {name:"Bench Press",sets:4,reps:"5",load:"W1:55kg | W2:60kg | W3:65kg | W4:70kg",note:"Natural arch. Feet flat. Touch chest — lock out top. 3-sec descent."},
+    {name:"Barbell Row (overhand)",sets:4,reps:"6",load:"W1:50kg | W2:55kg | W3:60kg | W4:65kg",note:"⚠️ RIGHT LAT: Feel right lat pull bar to hip. Pause 1s at top row."},
+    {name:"Single-arm DB Row (right arm)",sets:3,reps:"12 ea",load:"20-24kg DB",note:"⚠️ RIGHT LAT PRIORITY: Drive elbow back-down. Squeeze hard at top."},
+    {name:"Cable/Band Face Pull",sets:3,reps:"15",load:"Light — feel the squeeze",note:"Shoulder health. Pull to forehead, external rotate at end."},
+    {name:"Barbell Curl — slow eccentric",sets:3,reps:"12",load:"W1:20kg | W2:22kg | W3:25kg | W4:27kg",note:"BICEP: 3-sec lowering. No swinging. Feel the stretch at bottom."},
+    {name:"Single-leg Calf Raise (step)",sets:3,reps:"20 ea",load:"BW or hold DB 10-15kg",note:"CALF: Full ROM. Pause at top. Slow 3-sec descent. Both sides."}
+  ]
+},
+"P1_MA_12":{
+  name:"MetCon: Warrior Entry",type:"metcon",phase:1,duration:"35 min",
+  warmup:"3 min row/bike → hip openers → 5 KB swings (light) → 5 step-ups each leg",
+  wod:"5 ROUNDS FOR TIME (60s rest between rounds):\n• 10 KB Swings @ 16kg\n• 10 Box Step-ups (alt legs, 20\" box)\n• 10 Ring Rows / Inverted Rows\n\nScore = Total Time incl. rest\nTarget: each round ~2 min\nGood: Sub 15 min | Great: Sub 12 min",
+  scaling:"Ring rows too easy → pull-ups. KB too light → 20kg.",
+  exercises:[
+    {name:"KB Swings",sets:5,reps:"10",load:"16kg KB"},
+    {name:"Box Step-ups (alternating)",sets:5,reps:"10",load:"20\" box / BW"},
+    {name:"Ring Rows / Inverted Rows",sets:5,reps:"10",load:"Bodyweight"}
+  ]
+},
+"P1_MA_34":{
+  name:"MetCon: Build the Base",type:"metcon",phase:1,duration:"40 min",
+  warmup:"3 min row → hip mobility → 10 push-ups → 5 pull-up practice",
+  wod:"5 ROUNDS FOR TIME (45s rest between rounds):\n• 12 KB Swings @ 20kg\n• 12 Push-ups\n• 8 Ring Rows or Pull-ups\n\nScore = Total Time\nTarget: 14-18 min total",
+  note:"Weeks 3-4. Same format, more intensity. Beat your W1-2 time.",
+  exercises:[
+    {name:"KB Swings",sets:5,reps:"12",load:"20kg KB"},
+    {name:"Push-ups",sets:5,reps:"12",load:"Bodyweight"},
+    {name:"Ring Rows / Pull-ups",sets:5,reps:"8",load:"Bodyweight"}
+  ]
+},
+"P1_MB_12":{
+  name:"MetCon + Core: AMRAP Builder",type:"metcon",phase:1,duration:"35 min",
+  warmup:"3 min bike → air squats ×15 → sit-ups ×10",
+  wod:"15 MIN AMRAP:\n• 5 Ring Rows (or assisted pull-ups)\n• 10 Air Squats\n• 15 Sit-ups\n\nRest 3 min, then CORE FINISHER:\n3× {Plank 45s + 10 Leg Raises + 8 Ab Wheel}\n\nScore = AMRAP Rounds + Reps\nTarget: 8+ rounds",
+  note:"Record your score. You'll beat it next time.",
+  exercises:[
+    {name:"Ring Rows",sets:"AMRAP",reps:"5",load:"BW"},
+    {name:"Air Squats",sets:"AMRAP",reps:"10",load:"BW"},
+    {name:"Sit-ups",sets:"AMRAP",reps:"15",load:"BW"},
+    {name:"Plank",sets:3,reps:"45s",load:"BW"},
+    {name:"Leg Raises",sets:3,reps:"10",load:"BW"},
+    {name:"Ab Wheel Rollout",sets:3,reps:"8",load:"BW"}
+  ]
+},
+"P1_MB_34":{
+  name:"MetCon + Core: AMRAP Escalation",type:"metcon",phase:1,duration:"40 min",
+  warmup:"3 min row → goblet squats ×10 → dead hang 20s",
+  wod:"15 MIN AMRAP:\n• 5 Pull-ups (or 8 Ring Rows)\n• 10 KB Goblet Squats @ 16-20kg\n• 15 V-ups (or 20 Sit-ups)\n\nRest 3 min, then CORE BLOCK:\n3× {Ab Wheel ×10 + Pallof Press ×12 each + L-hang 20s}\n\nScore = Rounds + Reps",
+  exercises:[
+    {name:"Pull-ups / Ring Rows",sets:"AMRAP",reps:"5/8",load:"BW"},
+    {name:"KB Goblet Squats",sets:"AMRAP",reps:"10",load:"16-20kg KB"},
+    {name:"V-ups",sets:"AMRAP",reps:"15",load:"BW"},
+    {name:"Ab Wheel",sets:3,reps:"10",load:"BW"},
+    {name:"Pallof Press",sets:3,reps:"12 ea",load:"Light cable"},
+    {name:"L-hang",sets:3,reps:"20s",load:"BW"}
+  ]
+},
+"P1_SL_B":{
+  name:"Strength: Deadlift + Squat",type:"strength",phase:1,duration:"55-60 min",
+  warmup:"5 min bike → hip flexor stretch → hamstring stretch → 5 light deadlifts",
+  exercises:[
+    {name:"Back Squat",sets:4,reps:"4",load:"W5:70kg | W6:75kg | W7:80kg | W8:60kg(DELOAD)",note:"⚠️ RIGHT KNEE: Record yourself once this week from front."},
+    {name:"Conventional Deadlift",sets:4,reps:"4",load:"W5:80kg | W6:90kg | W7:100kg | W8:70kg(DELOAD)",note:"Lats braced before pulling. Chest up. Push floor away — hip drive at top."},
+    {name:"Bulgarian Split Squat",sets:3,reps:"8 ea",load:"DB 10-16kg each hand",note:"⚠️ RIGHT KNEE: Front knee tracks over 2nd toe. 3-sec eccentric."},
+    {name:"Nordic Curl / Hamstring Curl",sets:3,reps:"10",load:"Machine or BW (Nordic)",note:"Slow descent on Nordic. Hamstring strength protects the knee."},
+    {name:"Ab Wheel Rollout",sets:3,reps:"10",load:"Bodyweight",note:"CORE: Lower back must NOT sag. Brace throughout."},
+    {name:"Copenhagen Plank",sets:3,reps:"20s ea",load:"Bodyweight",note:"Hip adductor + core. Directly supports right knee stability."}
+  ]
+},
+"P1_SU_B":{
+  name:"Strength: OHP + Weighted Pull",type:"strength",phase:1,duration:"55-60 min",
+  warmup:"5 min row → shoulder CARs → PVC pass-throughs ×10 → push-ups ×10",
+  exercises:[
+    {name:"Overhead Press (Barbell)",sets:4,reps:"5",load:"W5:40kg | W6:42.5kg | W7:45kg | W8:35kg(DELOAD)",note:"Core tight. Bar path slightly back over head. Glutes squeezed."},
+    {name:"Weighted Pull-ups or Lat Pulldown",sets:4,reps:"5",load:"W5:BW+5kg | W6:BW+7.5kg | W7:BW+10kg | W8:Lat PD 60kg",note:"⚠️ RIGHT LAT: Pack shoulder + initiate with right lat first every rep."},
+    {name:"Incline DB Press",sets:3,reps:"10",load:"DB 24-28kg each",note:"Chest upper development. Full ROM — stretch at bottom."},
+    {name:"Single-arm Cable Row (R first)",sets:3,reps:"12 ea",load:"Moderate cable",note:"⚠️ RIGHT LAT: Pull elbow to hip. 1s squeeze. Build that lat."},
+    {name:"Hammer Curl (DB)",sets:3,reps:"12",load:"DB",note:"Bicep + brachialis. 3-sec eccentric. Build the arms."},
+    {name:"Seated + Standing Calf Raise superset",sets:3,reps:"15 ea type",load:"Machine/Smith",note:"Both calf heads. Full stretch at bottom each rep."}
+  ]
+},
+"P1_MC_56":{
+  name:"MetCon: Helen — Scaled (Benchmark)",type:"metcon",phase:1,duration:"35-40 min",
+  warmup:"5 min jog/row → hip openers → 10 KB deadlifts → 5 pull-ups",
+  wod:"3 ROUNDS FOR TIME:\n• 400m Row (or 400m Treadmill)\n• 21 KB Swings @ 20kg\n• 12 Pull-ups (or Ring Rows)\n\nScore = Total Time\nGood: Sub 18 min | Great: Sub 14 min\n★ BENCHMARK — Record every attempt!",
+  note:"Classic CrossFit 'Helen'. This is a tracked benchmark.",
+  exercises:[
+    {name:"Row/Run 400m",sets:3,reps:"400m",load:"Rower / Treadmill"},
+    {name:"KB Swings",sets:3,reps:"21",load:"20kg"},
+    {name:"Pull-ups / Ring Rows",sets:3,reps:"12",load:"BW"}
+  ]
+},
+"P1_MD_56":{
+  name:"MetCon: CINDY (Benchmark)",type:"metcon",phase:1,duration:"40 min",
+  warmup:"3 min bike → box jumps ×10 → dead hang 20s",
+  wod:"20 MIN AMRAP:\n• 5 Pull-ups\n• 10 Push-ups\n• 15 Air Squats\n\nScore = Total Rounds + Reps\nTarget: 10+ rounds. Elite: 20+\n★ BENCHMARK — Record this!\n\nAfter AMRAP, rest 3 min, then CORE:\n3× {Hollow Hold 30s + Superman 30s + Russian Twist ×20}",
+  note:"Classic CrossFit CINDY. You'll retest this in Phase 3 & 4!",
+  exercises:[
+    {name:"Pull-ups",sets:"AMRAP",reps:"5",load:"BW"},
+    {name:"Push-ups",sets:"AMRAP",reps:"10",load:"BW"},
+    {name:"Air Squats",sets:"AMRAP",reps:"15",load:"BW"},
+    {name:"Hollow Hold",sets:3,reps:"30s",load:"BW"},
+    {name:"Superman Hold",sets:3,reps:"30s",load:"BW"},
+    {name:"Russian Twist",sets:3,reps:"20",load:"BW / 5kg plate"}
+  ]
+},
+"P1_DL":{
+  name:"DELOAD — Active Recovery",type:"deload",phase:1,duration:"40 min",
+  warmup:"Easy 5 min light cardio",
+  wod:"DELOAD WEEK (Week 8):\n60% of normal loads, 3×5 on all lifts.\nNo new PRs. Just move well and recover.\n\nThis week is NOT wasted.\nIt makes Phase 2 possible.",
+  exercises:[
+    {name:"Back Squat (light)",sets:3,reps:"5",load:"~60% of Week 7 weight"},
+    {name:"Romanian DL (light)",sets:3,reps:"8",load:"~60%"},
+    {name:"Goblet Squat",sets:3,reps:"10",load:"12kg KB"},
+    {name:"Plank + Dead Bug",sets:2,reps:"45s + 10ea",load:"BW"},
+    {name:"Mobility: T-spine, lat, hip flexor",sets:1,reps:"2 min each area",load:"BW"}
+  ]
+},
+"P2_SL":{
+  name:"P2 Strength: Squat & DL Power",type:"strength",phase:2,duration:"60 min",
+  warmup:"5 min row → hip + ankle mobility → goblet squats ×10 → light DL warmup",
+  exercises:[
+    {name:"Back Squat",sets:5,reps:"5",load:"W9:75kg | W11:80kg | W13:85kg | W15:90kg | W17:95kg",note:"⚠️ RIGHT KNEE every set. Film yourself at least once this phase."},
+    {name:"Conventional Deadlift",sets:4,reps:"4",load:"W9:100kg | W11:110kg | W13:115kg | W15:120kg",note:"Heavy starts now. Pristine form. Never ego lift."},
+    {name:"Front Squat (clean grip)",sets:3,reps:"6",load:"Start 50kg, add 2.5kg/session as form allows",note:"Olympic prep begins. Elbows high. Upright torso. Full depth."},
+    {name:"Glute Ham Raise / Nordic Curl",sets:3,reps:"8",load:"BW (band-assisted if needed)",note:"Posterior chain bulletproofing. Slow descent."},
+    {name:"Hanging Knee Raise (to L-hang)",sets:3,reps:"15",load:"BW",note:"CORE: Control swing. Brace abs. Progress to straight-leg."},
+    {name:"Farmer's Carry",sets:3,reps:"30m walk",load:"24kg KB each hand",note:"Grip + core + calves. Spine tall throughout."}
+  ]
+},
+"P2_SU":{
+  name:"P2 Strength: Push/Pull Power",type:"strength",phase:2,duration:"60 min",
+  warmup:"5 min row → band pull-aparts ×20 → shoulder CARs ×10",
+  exercises:[
+    {name:"Bench Press",sets:5,reps:"5",load:"W9:75kg | W11:80kg | W13:85kg | W15:90kg | W17:95kg",note:"Pause 1s at chest on set 1 to verify full ROM. Then normal."},
+    {name:"Weighted Pull-ups",sets:4,reps:"4",load:"W9:BW+10kg | W11:BW+12.5kg | W13:BW+15kg | W15:BW+17.5kg",note:"⚠️ RIGHT LAT: Shoulder pack + right lat initiation every rep."},
+    {name:"Push Press",sets:3,reps:"6",load:"Start 45kg, progress as form allows",note:"Jerk prep begins. Dip-drive-press. Hips fast. Lock overhead."},
+    {name:"Heavy DB Row (bilateral)",sets:3,reps:"10 ea",load:"DB 28-36kg",note:"Right lat extra focus. Match left side activation."},
+    {name:"Skull Crusher (EZ bar)",sets:3,reps:"10",load:"EZ 30-35kg",note:"Tricep mass for pressing strength. Slow eccentric."},
+    {name:"Incline DB Curl + Single-leg Calf Raise",sets:3,reps:"12 + 20",load:"DB + BW or machine",note:"BICEP + CALF superset. Efficient and targeted."}
+  ]
+},
+"P2_MA":{
+  name:"P2 MetCon: Diane — Scaled",type:"metcon",phase:2,duration:"40 min",
+  warmup:"5 min row → 5 deadlifts light → HSPU/pike push-up practice ×5",
+  wod:"\"DIANE\" — SCALED\n21-15-9 FOR TIME:\n• Deadlifts @ 80kg (W9-10) / 90kg (W11+)\n• Handstand Push-ups (or Pike Push-ups from box)\n\nScore = Total Time\nGood: Sub 10 min | Great: Sub 7 min\n★ BENCHMARK — Record every attempt!",
+  exercises:[
+    {name:"Deadlift",sets:"21-15-9",reps:"as above",load:"80-90kg"},
+    {name:"HSPU / Pike Push-up from Box",sets:"21-15-9",reps:"as above",load:"BW"}
+  ]
+},
+"P2_MB":{
+  name:"P2 MetCon: AMRAP Warrior II",type:"metcon",phase:2,duration:"45 min",
+  warmup:"3 min bike → 10 thrusters light → pull-up warmup",
+  wod:"20 MIN AMRAP:\n• 10 Thrusters @ 40kg\n• 15 Pull-ups\n• 20 Box Jumps (24\" / 60cm)\n\nThen strength finisher:\n3× Max Unbroken Ring Dips or Bar Dips\n\nScore = AMRAP Rounds + Reps",
+  note:"High output. Push thrusters + pull-ups. Pace box jumps.",
+  exercises:[
+    {name:"Thrusters",sets:"AMRAP",reps:"10",load:"40kg barbell"},
+    {name:"Pull-ups",sets:"AMRAP",reps:"15",load:"BW"},
+    {name:"Box Jumps",sets:"AMRAP",reps:"20",load:"24\" box"},
+    {name:"Ring Dips / Bar Dips",sets:3,reps:"Max reps",load:"BW"}
+  ]
+},
+"P2_OUT":{
+  name:"Outdoor: Conditioning",type:"outdoor",phase:2,duration:"45-60 min",
+  warmup:"5 min walk → leg swings → dynamic stretches",
+  wod:"ALTERNATE EACH OUTDOOR DAY:\n\nOPTION A — Run Intervals:\n• 5 min walk warmup\n• 5× (3 min moderate run + 1 min walk)\n• 5 min walk cool-down\nProgress to 8× (3 min + 45s walk) by W18\n\nOPTION B — Bodyweight Circuit:\n• 4 rounds:\n  20 Air Squats\n  15 Push-ups\n  10 Jump Squats\n  30s Sprint\n  90s walk recovery\n\nNote: 6AM Singapore heat — hydrate before.",
+  exercises:[
+    {name:"Run Intervals or BW Circuit",sets:"As prescribed",reps:"See above",load:"Bodyweight / outdoor"}
+  ]
+},
+"P2_DL":{
+  name:"DELOAD — Phase 2 Recovery",type:"deload",phase:2,duration:"40 min",
+  wod:"DELOAD:\n60% loads, 3×5 reps.\nOutdoor days = easy 30 min walk only.\nFocus: mobility, technique review, sleep.\nThis week is mandatory for Phase 3.",
+  exercises:[
+    {name:"Light Squat",sets:3,reps:"5",load:"60% of Phase 2 working weight"},
+    {name:"Light Bench",sets:3,reps:"5",load:"60%"},
+    {name:"Mobility Circuit",sets:1,reps:"Full body 20 min",load:"BW"},
+    {name:"Easy Outdoor Walk",sets:1,reps:"30 min",load:"BW"}
+  ]
+},
+"P3_SL":{
+  name:"P3 Strength: Olympic Lower",type:"strength",phase:3,duration:"65 min",
+  warmup:"5 min → hip mobility → barbell warmup complex ×5 (DL + shrug + front squat)",
+  exercises:[
+    {name:"Back Squat",sets:5,reps:"3-5",load:"W19:95kg progressing +2.5kg every 2 wks to ~110-115kg at W32",note:"Approaching prior maxes. Perfect technique is non-negotiable here."},
+    {name:"Power Clean (technique focus)",sets:4,reps:"3",load:"Start 50kg, build to 70-75% best over 16 weeks",note:"NEW SKILL. Bar close. Triple extension. Fast elbows. Coach if possible."},
+    {name:"Clean Pull",sets:3,reps:"4",load:"Build from 80kg to 110kg over phase",note:"Reinforce clean mechanics without catching. Stay over bar."},
+    {name:"Deadlift (heavy)",sets:3,reps:"3",load:"120-140kg range, week-dependent",note:"Strength benchmark sets. Heavy, safe, full control."},
+    {name:"GHD Sit-up or Dragon Flag",sets:3,reps:"12",load:"BW",note:"Advanced core. Control every inch."},
+    {name:"Calf Raise (heavy machine)",sets:4,reps:"15",load:"Machine — as heavy as full ROM allows"}
+  ]
+},
+"P3_SU":{
+  name:"P3 Strength: Press & Jerk",type:"strength",phase:3,duration:"65 min",
+  warmup:"5 min row → shoulder mobility → light OHP warmup",
+  exercises:[
+    {name:"Bench Press",sets:5,reps:"3-5",load:"W19:90kg progressing to ~105-108kg at W32",note:"Near peak loads. Every rep matters."},
+    {name:"Push Jerk (learning)",sets:4,reps:"3",load:"Start 40kg, build to 65-70% OHP as form allows",note:"Olympic prep: Dip-drive-punch under-stand. Watch videos."},
+    {name:"Weighted Pull-ups",sets:5,reps:"4",load:"BW+15-20kg range",note:"⚠️ RIGHT LAT: Always consciously initiate. Major right lat gains phase."},
+    {name:"Weighted Ring Dips / Bar Dips",sets:4,reps:"6",load:"BW+8-12kg",note:"Tricep + chest for jerk lockout."},
+    {name:"Preacher Curl (heavy DB or EZ)",sets:3,reps:"10",load:"Heavy as possible strict",note:"Bicep mass phase. Slow eccentric essential."},
+    {name:"Tibialis Raise + Calf Raise superset",sets:3,reps:"20+20",load:"BW",note:"Shin + calf balance. Ankle health for Olympic lifting."}
+  ]
+},
+"P3_FRAN":{
+  name:"MetCon: FRAN (Benchmark)",type:"metcon",phase:3,duration:"30 min",
+  warmup:"5 min row → 10 light thrusters → 5 pull-ups → rest 5 min before starting",
+  wod:"\"FRAN\" — THE CLASSIC\n21-15-9 FOR TIME:\n• Thrusters @ 43kg (95lb)\n• Pull-ups\n\nGO AS HARD AS YOU CAN.\nScore = Total Time\nGood: Sub 10 min | Great: Sub 7 min | Elite: Sub 5 min\n\nScale: 35kg thrusters / ring rows if needed\n★ BENCHMARK — Record every attempt!",
+  note:"One of CrossFit's most famous WODs. Your time will drop dramatically over the year.",
+  exercises:[
+    {name:"Thrusters",sets:"21-15-9",reps:"as above",load:"43kg"},
+    {name:"Pull-ups",sets:"21-15-9",reps:"as above",load:"BW"}
+  ]
+},
+"P3_LONG":{
+  name:"P3 MetCon: Long Grind",type:"metcon",phase:3,duration:"55 min",
+  warmup:"5 min easy row → light power cleans ×5 → pull-up warmup",
+  wod:"30 MIN AMRAP:\n• 800m Row\n• 20 Wall Balls @ 9kg (10ft target)\n• 15 Pull-ups\n• 10 Power Cleans @ 60kg\n\nScore = Total Rounds + Reps\nTarget: 3+ complete rounds\nThis tests everything you've built.",
+  note:"Pace the row. Breathe through wall balls. Dig deep on cleans.",
+  exercises:[
+    {name:"Row 800m",sets:"AMRAP",reps:"800m",load:"Rower"},
+    {name:"Wall Ball Shots",sets:"AMRAP",reps:"20",load:"9kg ball"},
+    {name:"Pull-ups",sets:"AMRAP",reps:"15",load:"BW"},
+    {name:"Power Cleans",sets:"AMRAP",reps:"10",load:"60kg"}
+  ]
+},
+"P3_CINDY":{
+  name:"MetCon: CINDY Retest",type:"metcon",phase:3,duration:"35 min",
+  warmup:"5 min easy bike → pull-up practice → push-up warmup",
+  wod:"20 MIN AMRAP:\n• 5 Pull-ups\n• 10 Push-ups\n• 15 Air Squats\n\n★ RETEST FROM PHASE 1!\nPhase 1 target: 10 rounds\nPhase 3 target: 15+ rounds\n\nScore = Rounds + Reps\nHow much have you improved?",
+  exercises:[
+    {name:"Pull-ups",sets:"AMRAP",reps:"5",load:"BW"},
+    {name:"Push-ups",sets:"AMRAP",reps:"10",load:"BW"},
+    {name:"Air Squats",sets:"AMRAP",reps:"15",load:"BW"}
+  ]
+},
+"P4_SL":{
+  name:"P4 Strength: Max Lower",type:"strength",phase:4,duration:"70 min",
+  warmup:"10 min thorough warmup. Multiple warmup sets before working weight.",
+  exercises:[
+    {name:"Back Squat — Near Max Singles",sets:"5-6 sets",reps:"1-3",load:"Build to 110-120kg range (90-100%)",note:"Peak phase. Treat every rep with full respect."},
+    {name:"Clean & Jerk (practice)",sets:5,reps:"2",load:"Build to challenging weight for day",note:"Olympic proficiency. Consistency over max weight."},
+    {name:"Pause Squat",sets:3,reps:"4",load:"80% of working squat",note:"Position reinforcement under load."},
+    {name:"Deadlift (heavy single/double)",sets:3,reps:"1-2",load:"140-150kg range",note:"Test your ceiling safely."},
+    {name:"Loaded Carries + L-sit",sets:3,reps:"40m carry + 20s L-sit",load:"32kg KB each",note:"Functional peak finisher."}
+  ]
+},
+"P4_SU":{
+  name:"P4 Strength: Max Upper",type:"strength",phase:4,duration:"65 min",
+  warmup:"10 min thorough shoulder + chest warmup. Multiple ramp-up sets.",
+  exercises:[
+    {name:"Bench Press — Near Max Singles",sets:"5-6 sets",reps:"1-3",load:"Build to 105-112kg",note:"Year-long work pays off here. Go after it."},
+    {name:"Split Jerk (practice)",sets:5,reps:"2",load:"Build from comfortable weight",note:"Olympic development. Split under bar. Stand it up."},
+    {name:"Weighted Pull-ups (heavy)",sets:5,reps:"3",load:"BW+20-25kg",note:"⚠️ RIGHT LAT: You've been fixing this all year. Show it."},
+    {name:"Weighted Ring Dips",sets:4,reps:"6",load:"BW+12-15kg",note:"Lockout strength."},
+    {name:"Bicep Finisher + Calf Finisher",sets:3,reps:"10 + 20 ea",load:"Heavy",note:"Final chapter: build those arms and calves."}
+  ]
+},
+"P4_BM":{
+  name:"P4 MetCon: Benchmark Retest",type:"metcon",phase:4,duration:"45 min",
+  warmup:"Specific warmup for chosen benchmark",
+  wod:"BENCHMARK RETEST DAY\nChoose ONE per session:\n\nA) FRAN: 21-15-9 Thrusters @ 43kg + Pull-ups\nB) CINDY: 20 min AMRAP (5+10+15)\nC) DIANE: 21-15-9 DL @ 100kg + HSPU\nD) HELEN: 3 rounds (400m + 21 KB @ 24kg + 12 pull-ups)\nE) 1RM TEST: Squat / Bench / Deadlift\n\nCompare to ALL previous scores.\nTHIS IS HOW YOU MEASURE THE YEAR.",
+  exercises:[
+    {name:"Chosen Benchmark",sets:"As prescribed",reps:"Max effort",load:"Per benchmark"}
+  ]
+},
+"P4_MURPH":{
+  name:"P4 MetCon: MURPH",type:"metcon",phase:4,duration:"60-75 min",
+  warmup:"10 min easy movement. This IS the warmup.",
+  wod:"\"MURPH\" — THE PINNACLE\nFOR TIME (vest optional):\n• 1 Mile Run (or 2000m Row)\n• 100 Pull-ups\n• 200 Push-ups\n• 300 Air Squats\n• 1 Mile Run (or 2000m Row)\n\nPartition as needed.\nClassic: 20 rounds of 5+10+15.\n\nScale: 50/100/150 if first attempt.\nScore = Total Time\n\nThis is the year's ultimate test.",
+  note:"Hero WOD. Named after Lt. Michael Murphy. Complete it with respect.",
+  exercises:[
+    {name:"Run/Row 1 mile",sets:2,reps:"1 mile",load:"BW"},
+    {name:"Pull-ups",sets:"partitioned",reps:"100 total",load:"BW"},
+    {name:"Push-ups",sets:"partitioned",reps:"200 total",load:"BW"},
+    {name:"Air Squats",sets:"partitioned",reps:"300 total",load:"BW"}
+  ]
+}
+},
+
+// ═══ WEEKLY SCHEDULE ═══
+// [gym1, gym2, gym3, gym4, outdoor1?, outdoor2?]
+schedule:{
+ 1:["P1_SL_A","P1_SU_A","P1_MA_12","P1_MB_12"],
+ 2:["P1_SL_A","P1_SU_A","P1_MA_12","P1_MB_12"],
+ 3:["P1_SL_A","P1_SU_A","P1_MA_34","P1_MB_34"],
+ 4:["P1_SL_A","P1_SU_A","P1_MA_34","P1_MB_34"],
+ 5:["P1_SL_B","P1_SU_B","P1_MC_56","P1_MD_56"],
+ 6:["P1_SL_B","P1_SU_B","P1_MC_56","P1_MD_56"],
+ 7:["P1_SL_B","P1_SU_B","P1_MC_56","P1_MD_56"],
+ 8:["P1_DL","P1_DL","P1_MA_12","P1_DL"],
+ 9:["P2_SL","P2_SU","P2_MA","P2_MB","P2_OUT","P2_OUT"],
+10:["P2_SL","P2_SU","P2_MA","P2_MB","P2_OUT","P2_OUT"],
+11:["P2_SL","P2_SU","P2_MB","P2_MA","P2_OUT","P2_OUT"],
+12:["P2_SL","P2_SU","P2_MA","P2_MB","P2_OUT","P2_OUT"],
+13:["P2_SL","P2_SU","P2_MB","P2_MA","P2_OUT","P2_OUT"],
+14:["P2_SL","P2_SU","P2_MA","P2_MB","P2_OUT","P2_OUT"],
+15:["P2_SL","P2_SU","P2_MB","P2_MA","P2_OUT","P2_OUT"],
+16:["P2_DL","P2_DL","P2_OUT","P2_OUT"],
+17:["P2_SL","P2_SU","P2_MA","P2_MB","P2_OUT","P2_OUT"],
+18:["P2_SL","P2_SU","P2_MB","P2_MA","P2_OUT","P2_OUT"],
+19:["P3_SL","P3_SU","P3_FRAN","P3_LONG","P2_OUT","P2_OUT"],
+20:["P3_SL","P3_SU","P3_LONG","P3_CINDY","P2_OUT","P2_OUT"],
+21:["P3_SL","P3_SU","P3_FRAN","P3_LONG","P2_OUT","P2_OUT"],
+22:["P3_SL","P3_SU","P3_LONG","P3_CINDY","P2_OUT","P2_OUT"],
+23:["P3_SL","P3_SU","P3_FRAN","P3_LONG","P2_OUT","P2_OUT"],
+24:["P2_DL","P2_DL","P2_OUT","P2_OUT"],
+25:["P3_SL","P3_SU","P3_LONG","P3_CINDY","P2_OUT","P2_OUT"],
+26:["P3_SL","P3_SU","P3_FRAN","P3_LONG","P2_OUT","P2_OUT"],
+27:["P3_SL","P3_SU","P3_LONG","P3_CINDY","P2_OUT","P2_OUT"],
+28:["P3_SL","P3_SU","P3_FRAN","P3_LONG","P2_OUT","P2_OUT"],
+29:["P3_SL","P3_SU","P3_LONG","P3_CINDY","P2_OUT","P2_OUT"],
+30:["P3_SL","P3_SU","P3_FRAN","P3_LONG","P2_OUT","P2_OUT"],
+31:["P3_SL","P3_SU","P3_LONG","P3_CINDY","P2_OUT","P2_OUT"],
+32:["P2_DL","P2_DL","P2_OUT","P2_OUT"],
+33:["P3_SL","P3_SU","P3_FRAN","P3_LONG","P2_OUT","P2_OUT"],
+34:["P3_SL","P3_SU","P3_LONG","P3_CINDY","P2_OUT","P2_OUT"],
+35:["P4_SL","P4_SU","P4_BM","P4_MURPH","P2_OUT","P2_OUT"],
+36:["P4_SL","P4_SU","P4_BM","P3_LONG","P2_OUT","P2_OUT"],
+37:["P4_SL","P4_SU","P4_MURPH","P3_FRAN","P2_OUT","P2_OUT"],
+38:["P4_SL","P4_SU","P4_BM","P4_MURPH","P2_OUT","P2_OUT"],
+39:["P4_SL","P4_SU","P4_BM","P3_LONG","P2_OUT","P2_OUT"],
+40:["P2_DL","P2_DL","P2_OUT","P2_OUT"],
+41:["P4_SL","P4_SU","P4_BM","P4_MURPH","P2_OUT","P2_OUT"],
+42:["P4_SL","P4_SU","P4_BM","P3_FRAN","P2_OUT","P2_OUT"],
+43:["P4_SL","P4_SU","P4_MURPH","P3_LONG","P2_OUT","P2_OUT"],
+44:["P4_SL","P4_SU","P4_BM","P4_MURPH","P2_OUT","P2_OUT"],
+45:["P4_SL","P4_SU","P4_BM","P3_FRAN","P2_OUT","P2_OUT"],
+46:["P4_SL","P4_SU","P4_MURPH","P3_LONG","P2_OUT","P2_OUT"],
+47:["P4_SL","P4_SU","P4_BM","P4_MURPH","P2_OUT","P2_OUT"],
+48:["P2_DL","P2_DL","P2_OUT","P2_OUT"],
+49:["P4_SL","P4_SU","P4_BM","P4_MURPH","P2_OUT","P2_OUT"],
+50:["P4_SL","P4_SU","P4_BM","P3_FRAN","P2_OUT","P2_OUT"],
+51:["P4_SL","P4_SU","P4_MURPH","P3_LONG","P2_OUT","P2_OUT"],
+52:["P4_SL","P4_SU","P4_BM","P4_MURPH"]
+}
+}; // end program
+
+/* ══════════════════════════════════════════════════════
+   STATE & STORAGE
+══════════════════════════════════════════════════════ */
+let CFG={}, LOGS=[], ACTIVE=null, T_INT=null;
+
+function load(){
+  try{CFG=JSON.parse(localStorage.getItem('rw_cfg')||'{}');
+      LOGS=JSON.parse(localStorage.getItem('rw_logs')||'[]');}
+  catch(e){CFG={};LOGS=[];}
+}
+function saveCFG(){localStorage.setItem('rw_cfg',JSON.stringify(CFG));}
+function saveLOGS(){localStorage.setItem('rw_logs',JSON.stringify(LOGS));}
+
+/* ══════════════════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════════════════ */
+function getWeek(){
+  if(!CFG.startDate)return 1;
+  const diff=Math.floor((new Date()-new Date(CFG.startDate))/(7*864e5));
+  return Math.min(Math.max(diff+1,1),52);
+}
+function getPhase(w){return P.phases.find(p=>w>=p.weeks[0]&&w<=p.weeks[1])||P.phases[0];}
+function getTodayWID(){
+  const w=getWeek(),s=P.schedule[w]||P.schedule[1];
+  if(!CFG.startDate)return s[0];
+  const daysSince=Math.floor((new Date()-new Date(CFG.startDate))/864e5);
+  const di=daysSince%7;
+  return s[Math.min(di,s.length-1)];
+}
+function fmtDate(d){
+  return new Date(d).toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short'});
+}
+function fmtDateLong(d){
+  return new Date(d).toLocaleDateString('en-SG',{weekday:'long',day:'numeric',month:'long'});
+}
+function typeBadge(t){
+  const m={strength:'b-str 💪 Strength',metcon:'b-met 🔥 MetCon',outdoor:'b-out 🌿 Outdoor',deload:'b-del 🛡️ Deload'};
+  const v=m[t]||'b-met '+t;const[cls,...rest]=v.split(' ');
+  return `<span class="badge ${cls}">${rest.join(' ')}</span>`;
+}
+
+/* ══════════════════════════════════════════════════════
+   SETUP
+══════════════════════════════════════════════════════ */
+function doSetup(){
+  const d=document.getElementById('sDate').value;
+  if(!d){alert('Please select your start date.');return;}
+  CFG.startDate=d;
+  CFG.maxes={
+    squat:+document.getElementById('rmSq').value||120,
+    bench:+document.getElementById('rmBe').value||110,
+    deadlift:+document.getElementById('rmDL').value||150,
+    ohp:+document.getElementById('rmOH').value||48
+  };
+  CFG.setupDone=true;
+  saveCFG();
+  document.getElementById('setup').style.display='none';
+  document.getElementById('app').style.display='block';
+  updateHdr();renderToday();
+}
+
+/* ══════════════════════════════════════════════════════
+   NAV & PAGES
+══════════════════════════════════════════════════════ */
+function updateHdr(){
+  const w=getWeek(),ph=getPhase(w);
+  document.getElementById('hSub').textContent=`Week ${w} · ${ph.short}`;
+  document.getElementById('hWeek').textContent=`W${w}`;
+}
+function showNav(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  const pages={today:'pToday',workout:'pWorkout',program:'pProgram',history:'pHistory',progress:'pProgress',settings:'pSettings'};
+  const navs={today:'nToday',program:'nProgram',history:'nHistory',progress:'nProgress',settings:'nSettings'};
+  document.getElementById(pages[page]).classList.add('active');
+  if(navs[page])document.getElementById(navs[page]).classList.add('active');
+  const renders={today:renderToday,program:renderProgram,history:renderHistory,progress:renderProgress,settings:renderSettings};
+  if(renders[page])renders[page]();
+  window.scrollTo(0,0);
+}
+
+/* ══════════════════════════════════════════════════════
+   TODAY PAGE
+══════════════════════════════════════════════════════ */
+function renderToday(){
+  updateHdr();
+  const w=getWeek(),ph=getPhase(w);
+  const wid=getTodayWID(),wkt=P.workouts[wid];
+  document.getElementById('tDate').textContent=fmtDateLong(new Date());
+
+  if(wkt){
+    document.getElementById('todayCard').innerHTML=wodCard(wkt,wid,true);
+  }
+
+  const rec=LOGS.slice(-3).reverse();
+  document.getElementById('recentSess').innerHTML=rec.length?rec.map(histRow).join(''):`
+    <div class="empty"><div class="empty-ico">🏋️</div><div style="font-size:12px">No sessions logged yet.<br>Start your first workout above!</div></div>`;
+
+  const wpInPhase=w-ph.weeks[0]+1,total=ph.weeks[1]-ph.weeks[0]+1,pct=Math.round(wpInPhase/total*100);
+  document.getElementById('phaseProg').innerHTML=`
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div>
+          <div class="phase-pill" style="background:${ph.color}20;color:${ph.color};border:1px solid ${ph.color}40">${ph.short}</div>
+          <div style="font-size:11px;color:var(--sub);margin-top:4px">Week ${wpInPhase} of ${total} · ${w} weeks complete</div>
+        </div>
+        <div style="font-family:var(--font-display);font-size:24px;color:${ph.color}">${pct}%</div>
+      </div>
+      <div class="pb-wrap"><div class="pb-fill" style="width:${pct}%;background:linear-gradient(to right,${ph.color}80,${ph.color})"></div></div>
+      <div style="font-size:11px;color:var(--sub);margin-top:8px;font-style:italic">"${ph.tagline}"</div>
+    </div>`;
+}
+
+function wodCard(wkt,wid,preview){
+  return `
+    <div class="wod-hero">
+      <div class="wod-phase">Today's Workout</div>
+      <div class="wod-name">${wkt.name}</div>
+      <div class="wod-meta">
+        ${typeBadge(wkt.type)}
+        <span style="font-size:11px;color:var(--sub)">⏱ ${wkt.duration||'50 min'}</span>
+        ${wkt.wod?'<span style="font-size:11px;color:var(--sub)">📊 Scored</span>':''}
+      </div>
+    </div>
+    ${preview&&wkt.warmup?`<div class="wu-box">🔥 <strong style="color:var(--gold)">WARMUP:</strong> ${wkt.warmup}</div>`:''}
+    ${preview&&wkt.wod?`<div class="wod-txt">${wkt.wod}</div>`:''}
+    ${preview&&wkt.exercises?.length?`
+      <div style="margin-top:2px">
+        <div class="st-title" style="margin-bottom:7px">Exercises (${wkt.exercises.length})</div>
+        ${wkt.exercises.slice(0,3).map(ex=>`
+          <div style="display:flex;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)">
+            <div style="flex:1"><div style="font-size:13.5px;font-weight:500">${ex.name}</div>
+            <div style="font-size:10.5px;color:var(--sub)">${typeof ex.sets==='number'?ex.sets+' sets':ex.sets} × ${ex.reps}</div></div>
+            <div style="font-size:10.5px;color:var(--gold);text-align:right;max-width:90px;line-height:1.4">${ex.load||''}</div>
+          </div>`).join('')}
+        ${wkt.exercises.length>3?`<div style="font-size:10.5px;color:var(--sub);padding-top:5px">+${wkt.exercises.length-3} more exercises…</div>`:''}
+      </div>`:''}`;
+}
+
+function histRow(log){
+  const wkt=P.workouts[log.workoutId];
+  const nm=wkt?wkt.name:(log.workoutId||'Workout');
+  return `
+    <div class="hi" onclick="viewLog('${log.id}')">
+      <div>
+        <div class="hi-name">${nm}</div>
+        <div class="hi-date">${fmtDate(log.date)} · Week ${log.week||'?'} · ${log.duration||'?'} min</div>
+        ${log.score?`<div class="hi-score">📊 ${log.score}</div>`:''}
+      </div>
+      <div style="text-align:right">
+        ${log.mood?`<div style="font-size:22px">${log.mood}</div>`:''}
+        ${wkt?typeBadge(wkt.type):''}
+      </div>
+    </div>`;
+}
+
+/* ══════════════════════════════════════════════════════
+   ACTIVE WORKOUT
+══════════════════════════════════════════════════════ */
+function openWorkout(){startWorkout(getTodayWID());}
+function startWorkout(wid){
+  const wkt=P.workouts[wid];if(!wkt)return;
+  ACTIVE={wid,wkt,startTime:Date.now(),sets:{},score:'',mood:'',notes:''};
+  wkt.exercises.forEach((ex,i)=>{
+    const n=typeof ex.sets==='number'?ex.sets:3;
+    ACTIVE.sets[i]=Array.from({length:n},()=>({w:'',r:'',done:false}));
+  });
+  showNav('workout');
+  renderWK();
+}
+function renderWK(){
+  if(!ACTIVE)return;
+  const wkt=ACTIVE.wkt;
+  if(T_INT)clearInterval(T_INT);
+  let h=`
+    <div class="wk-sticky">
+      <div class="wk-timer-row">
+        <button class="btn btn-outline btn-sm" onclick="abandon()">✗ Quit</button>
+        <div style="text-align:center">
+          <div class="elapsed-timer" id="eTimer">00:00</div>
+          <div style="font-size:9px;color:var(--sub);letter-spacing:.8px">ELAPSED</div>
+        </div>
+        <button class="btn btn-green btn-sm" onclick="finish()">✓ Save</button>
+      </div>
+      <div class="wk-name">${wkt.name}</div>
+    </div>
+    <div style="padding:0 0 8px">`;
+
+  if(wkt.warmup)h+=`<div class="wu-box">🔥 <strong style="color:var(--gold)">WARMUP:</strong> ${wkt.warmup}</div>`;
+  if(wkt.wod){
+    h+=`<div class="card"><div class="card-lbl">The WOD</div><div class="wod-txt" style="margin:0">${wkt.wod}</div>
+      <div class="fg" style="margin-top:11px;margin-bottom:0"><label class="fl">Score / Time / Rounds</label>
+      <input type="text" class="fi" id="wScore" placeholder="e.g. 12:34 or 8 rounds + 5 reps" oninput="ACTIVE.score=this.value"></div></div>`;
+  }
+  if(wkt.scaling)h+=`<div class="scale-note">📐 <strong>Scaling:</strong> ${wkt.scaling}</div>`;
+
+  h+=`<div class="st-title" style="margin:10px 0 8px">Exercises</div>`;
+  wkt.exercises.forEach((ex,i)=>{
+    const sets=ACTIVE.sets[i]||[];
+    h+=`<div class="ex-card" id="exc${i}">
+      <div class="ex-hdr">
+        <div style="flex:1"><div class="ex-name">${ex.name}</div>
+        <div class="ex-target">${typeof ex.sets==='number'?ex.sets+' sets':ex.sets} × ${ex.reps}</div></div>
+      </div>
+      ${ex.load?`<div class="ex-load">📊 ${ex.load}</div>`:''}
+      ${ex.note?`<div class="ex-note">⚠️ ${ex.note}</div>`:''}
+      <table class="st"><thead><tr>
+        <th style="width:28px">SET</th><th>KG</th><th>REPS</th><th style="width:34px">✓</th>
+      </tr></thead><tbody>`;
+    sets.forEach((s,si)=>{
+      h+=`<tr>
+        <td class="sn">${si+1}</td>
+        <td><input class="si" type="number" inputmode="decimal" placeholder="kg" value="${s.w}" oninput="setVal(${i},${si},'w',this.value)"></td>
+        <td><input class="si" type="number" inputmode="numeric" placeholder="reps" value="${s.r}" oninput="setVal(${i},${si},'r',this.value)"></td>
+        <td><button class="sc ${s.done?'done':''}" id="sc${i}_${si}" onclick="toggleSet(${i},${si})">${s.done?'✓':'○'}</button></td>
+      </tr>`;
+    });
+    h+=`</tbody></table></div>`;
+  });
+
+  h+=`<div class="card" style="margin-top:13px">
+    <div class="card-lbl">Session Debrief</div>
+    <div class="fg"><label class="fl">Energy & Mood</label>
+    <div class="mood-row">${['😩','😐','💪','🔥','⚔️'].map(m=>`
+      <button class="mood-btn ${ACTIVE.mood===m?'sel':''}" onclick="setMood('${m}')">${m}</button>`).join('')}
+    </div></div>
+    <div class="fg" style="margin-bottom:0"><label class="fl">Notes / PRs / Cues to remember</label>
+    <textarea class="fi" rows="3" placeholder="Right knee felt off set 3. Hit PR on bench. Helen time: 14:22…" oninput="ACTIVE.notes=this.value">${ACTIVE.notes}</textarea>
+    </div></div>
+  <button class="btn btn-gold" style="margin-top:14px" onclick="finish()">✓ COMPLETE WORKOUT</button>
+  <button class="btn btn-outline" style="margin-top:8px" onclick="abandon()">✗ Abandon (no save)</button>
+  </div>`;
+
+  document.getElementById('wkContent').innerHTML=h;
+  T_INT=setInterval(()=>{
+    const el=document.getElementById('eTimer');if(!el||!ACTIVE){clearInterval(T_INT);return;}
+    const e=Math.floor((Date.now()-ACTIVE.startTime)/1000);
+    el.textContent=`${String(Math.floor(e/60)).padStart(2,'0')}:${String(e%60).padStart(2,'0')}`;
+  },1000);
+}
+function setVal(ei,si,f,v){if(ACTIVE?.sets[ei])ACTIVE.sets[ei][si][f]=v;}
+function toggleSet(ei,si){
+  if(!ACTIVE?.sets[ei])return;
+  const s=ACTIVE.sets[ei][si];s.done=!s.done;
+  const btn=document.getElementById(`sc${ei}_${si}`);
+  if(btn){btn.className=`sc ${s.done?'done':''}`;btn.textContent=s.done?'✓':'○';}
+  const allDone=ACTIVE.sets[ei].every(s=>s.done);
+  document.getElementById(`exc${ei}`)?.classList.toggle('done',allDone);
+}
+function setMood(m){
+  ACTIVE.mood=m;
+  document.querySelectorAll('.mood-btn').forEach(b=>b.classList.toggle('sel',b.textContent===m));
+}
+function finish(){
+  if(!ACTIVE)return;
+  clearInterval(T_INT);
+  const scoreEl=document.getElementById('wScore');
+  const notesEl=document.querySelector('#wkContent textarea');
+  const log={
+    id:Date.now().toString(),date:new Date().toISOString(),workoutId:ACTIVE.wid,
+    week:getWeek(),duration:Math.round((Date.now()-ACTIVE.startTime)/60000),
+    sets:ACTIVE.sets,score:scoreEl?scoreEl.value:ACTIVE.score,
+    mood:ACTIVE.mood,notes:notesEl?notesEl.value:ACTIVE.notes
+  };
+  LOGS.push(log);saveLOGS();ACTIVE=null;
+  alert(`✅ Saved! ${log.duration} min${log.score?' · '+log.score:''}\n\nRest well, Warrior. ⚔️`);
+  showNav('today');
+}
+function abandon(){
+  if(confirm('Abandon workout? Nothing will be saved.')){clearInterval(T_INT);ACTIVE=null;showNav('today');}
+}
+function viewLog(id){
+  const l=LOGS.find(x=>x.id===id);if(!l)return;
+  const wkt=P.workouts[l.workoutId];
+  const nm=wkt?wkt.name:'Workout';
+  alert(`📋 ${nm}\n📅 ${fmtDate(l.date)} · Week ${l.week||'?'}\n⏱ ${l.duration||'?'} min${l.score?'\n📊 '+l.score:''}${l.mood?'\nMood: '+l.mood:''}${l.notes?'\n📝 '+l.notes:''}`);
+}
+
+/* ══════════════════════════════════════════════════════
+   PROGRAM PAGE
+══════════════════════════════════════════════════════ */
+function renderProgram(){
+  const w=getWeek();
+  let h='';
+  h+=`<div class="sh"><span class="st-title">4 Phases · 52 Weeks</span></div>`;
+  h+=`<div class="ph-grid">`;
+  P.phases.forEach(ph=>{
+    const cur=w>=ph.weeks[0]&&w<=ph.weeks[1];
+    h+=`<div class="ph-card${cur?' cur':''}" onclick="phaseDetail(${ph.id})">
+      <div class="ph-num" style="color:${ph.color}">Phase ${ph.id}</div>
+      <div class="ph-name">${ph.short}</div>
+      <div class="ph-wks">Weeks ${ph.weeks[0]}–${ph.weeks[1]}</div>
+      ${cur?`<div style="font-size:9px;color:${ph.color};margin-top:4px;font-weight:700">◉ CURRENT</div>`:''}
+    </div>`;
+  });
+  h+=`</div>`;
+
+  h+=`<div class="sh" style="margin-top:4px"><span class="st-title">Week ${w} Schedule</span></div>`;
+  const sched=P.schedule[w]||P.schedule[1];
+  const dNames=['Day 1','Day 2','Day 3','Day 4','Day 5 (Outdoor)','Day 6 (Outdoor)'];
+  sched.forEach((wid,i)=>{
+    const wkt=P.workouts[wid];if(!wkt)return;
+    h+=`<div class="card" style="cursor:pointer" onclick="previewWkt('${wid}')">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-size:9.5px;color:var(--sub);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">${dNames[i]}</div>
+          <div style="font-size:14.5px;font-weight:600">${wkt.name}</div>
+          <div style="font-size:10.5px;color:var(--sub);margin-top:2px">⏱ ${wkt.duration||'50 min'} · ${wkt.exercises?.length||0} exercises</div>
+        </div>
+        ${typeBadge(wkt.type)}
+      </div>
+    </div>`;
+  });
+
+  h+=`<div class="sep"></div>
+    <div class="sh"><span class="st-title">Key Benchmarks This Year</span></div>
+    <div class="card" style="line-height:2.2;font-size:12.5px;color:var(--sub)">
+      <div>🏃 <strong style="color:var(--text)">Helen</strong> — Wk 5–7 first, retest Wk 35+</div>
+      <div>💪 <strong style="color:var(--text)">Cindy</strong> — Wk 6–7 first, retest Wk 20, 25, 41+</div>
+      <div>⚡ <strong style="color:var(--text)">Diane</strong> — Wk 9–10 first, retest Wk 35+</div>
+      <div>🔥 <strong style="color:var(--text)">Fran</strong> — Wk 19–20 first, retest Wk 35+</div>
+      <div>⚔️ <strong style="color:var(--text)">Murph</strong> — Wk 35–36 first</div>
+      <div>🏆 <strong style="color:var(--text)">1RM Tests</strong> — Wk 8, 16, 24, 32, 40, 52</div>
+    </div>`;
+
+  document.getElementById('progContent').innerHTML=h;
+}
+function phaseDetail(id){
+  const ph=P.phases.find(p=>p.id===id);if(!ph)return;
+  alert(`${ph.name}\nWeeks ${ph.weeks[0]}–${ph.weeks[1]}\n\n${ph.desc}\n\n"${ph.tagline}"`);
+}
+function previewWkt(wid){
+  const wkt=P.workouts[wid];if(!wkt)return;
+  document.getElementById('progContent').innerHTML=`
+    <button class="btn btn-outline btn-sm" style="margin-bottom:14px" onclick="renderProgram()">← Back to Program</button>
+    ${wodCard(wkt,wid,true)}
+    ${wkt.exercises?`
+      <div class="sep"></div>
+      <div class="st-title" style="margin-bottom:9px">All Exercises</div>
+      ${wkt.exercises.map((ex,i)=>`
+        <div class="ex-card">
+          <div class="ex-name">${i+1}. ${ex.name}</div>
+          <div class="ex-target">${typeof ex.sets==='number'?ex.sets+' sets':ex.sets} × ${ex.reps}</div>
+          ${ex.load?`<div class="ex-load">📊 ${ex.load}</div>`:''}
+          ${ex.note?`<div class="ex-note">⚠️ ${ex.note}</div>`:''}
+        </div>`).join('')}`:''}
+    <button class="btn btn-gold" style="margin-top:12px" onclick="startWorkout('${wid}')">START THIS WORKOUT ⚔️</button>`;
+}
+
+/* ══════════════════════════════════════════════════════
+   HISTORY PAGE
+══════════════════════════════════════════════════════ */
+function renderHistory(){
+  if(!LOGS.length){
+    document.getElementById('histContent').innerHTML=`<div class="empty"><div class="empty-ico">📜</div><div style="font-size:12.5px">No workouts logged yet.<br>Complete your first session!</div></div>`;
+    return;
+  }
+  const sorted=[...LOGS].reverse();
+  let h=`<div style="font-size:11px;color:var(--sub);margin-bottom:11px">${LOGS.length} session${LOGS.length!==1?'s':''} logged</div>`;
+  h+=sorted.map(histRow).join('');
+  h+=`<div style="margin-top:14px"><button class="btn btn-outline" style="color:var(--red);border-color:var(--red)" onclick="clearHist()">🗑 Clear All History</button></div>`;
+  document.getElementById('histContent').innerHTML=h;
+}
+function clearHist(){
+  if(confirm('Delete ALL workout history? Cannot be undone.')){LOGS=[];saveLOGS();renderHistory();}
+}
+
+/* ══════════════════════════════════════════════════════
+   PROGRESS PAGE
+══════════════════════════════════════════════════════ */
+function renderProgress(){
+  const w=getWeek(),streak=calcStreak(),m=CFG.maxes||{squat:120,bench:110,deadlift:150,ohp:48};
+  let h=`
+    <div class="stats-3">
+      <div class="s-box"><div class="s-val">${LOGS.length}</div><div class="s-lbl2">Sessions</div></div>
+      <div class="s-box"><div class="s-val">${w}</div><div class="s-lbl2">Week</div></div>
+      <div class="s-box"><div class="s-val">${streak}</div><div class="s-lbl2">Streak</div></div>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Current Bests</div>
+      ${[['Back Squat 1RM',m.squat,130],['Bench Press 1RM',m.bench,120],['Deadlift 1RM',m.deadlift,170],['OHP 1RM',m.ohp,60],['Pull-ups (reps)',m.pullups||8,15]].map(([n,v,t])=>`
+        <div class="lr">
+          <div class="ln">${n}</div>
+          <div>
+            <div class="lv">${v}<span style="font-size:11px;color:var(--sub)">kg</span></div>
+            <div class="lt">Target: ${t}kg</div>
+          </div>
+        </div>`).join('')}
+    </div>
+    <div class="card">
+      <div class="card-lbl">Benchmark Times</div>
+      ${['Helen','Cindy','Diane','Fran','Murph'].map(b=>`
+        <div class="bm-row">
+          <div class="bm-name">${b}</div>
+          <div class="bm-val">${(CFG.benchmarks||{})[b]||'—'}</div>
+        </div>`).join('')}
+    </div>
+    <div class="card">
+      <div class="card-lbl">Sessions This Month</div>
+      ${monthChart()}
+    </div>
+    <div class="card">
+      <div class="card-lbl">Update Maxes</div>
+      <div class="f2">
+        <div><label class="fl">Squat (kg)</label><input class="fi" type="number" id="nSq" value="${m.squat}"></div>
+        <div><label class="fl">Bench (kg)</label><input class="fi" type="number" id="nBe" value="${m.bench}"></div>
+      </div>
+      <div class="f2" style="margin-top:10px">
+        <div><label class="fl">Deadlift (kg)</label><input class="fi" type="number" id="nDL" value="${m.deadlift}"></div>
+        <div><label class="fl">OHP (kg)</label><input class="fi" type="number" id="nOH" value="${m.ohp}"></div>
+      </div>
+      <div style="margin-top:10px"><label class="fl">Pull-ups (max reps BW)</label><input class="fi" type="number" id="nPU" value="${m.pullups||8}"></div>
+      <button class="btn btn-gold" style="margin-top:12px" onclick="saveMaxes()">Save Maxes</button>
+    </div>`;
+  document.getElementById('progPg').innerHTML=h;
+}
+function monthChart(){
+  const now=new Date();
+  const wks=[0,0,0,0];
+  LOGS.filter(l=>{const d=new Date(l.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();})
+    .forEach(l=>{const d=new Date(l.date);wks[Math.min(Math.floor((d.getDate()-1)/7),3)]++;});
+  const mx=Math.max(...wks,1);
+  if(!wks.some(v=>v>0))return`<div style="color:var(--sub);font-size:12px;text-align:center;padding:14px">No sessions this month yet.</div>`;
+  return`<div style="display:flex;gap:8px;align-items:flex-end;height:55px;padding:0 4px">
+    ${wks.map((v,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <div style="font-size:10.5px;color:var(--gold);font-weight:600">${v||''}</div>
+      <div style="width:100%;background:linear-gradient(to top,var(--red),var(--gold));border-radius:4px 4px 0 0;height:${v?Math.max(v/mx*44,6):2}px"></div>
+      <div style="font-size:9.5px;color:var(--sub)">W${i+1}</div>
+    </div>`).join('')}
+  </div>
+  <div style="text-align:center;font-size:10.5px;color:var(--sub);margin-top:6px">${wks.reduce((a,b)=>a+b,0)} sessions this month</div>`;
+}
+function calcStreak(){
+  if(!LOGS.length)return 0;
+  const s=[...LOGS].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  let streak=0,prev=new Date();prev.setHours(0,0,0,0);
+  for(const l of s){const d=new Date(l.date);d.setHours(0,0,0,0);if(Math.round((prev-d)/864e5)<=1){streak++;prev=d;}else break;}
+  return streak;
+}
+function saveMaxes(){
+  CFG.maxes={squat:+document.getElementById('nSq').value||120,bench:+document.getElementById('nBe').value||110,
+    deadlift:+document.getElementById('nDL').value||150,ohp:+document.getElementById('nOH').value||48,
+    pullups:+document.getElementById('nPU').value||8};
+  saveCFG();alert('✅ Maxes updated!');renderProgress();
+}
+
+/* ══════════════════════════════════════════════════════
+   SETTINGS PAGE
+══════════════════════════════════════════════════════ */
+function renderSettings(){
+  const w=getWeek(),ph=getPhase(w);
+  document.getElementById('settPg').innerHTML=`
+    <div class="card">
+      <div class="card-lbl">Program Status</div>
+      <div class="lr"><div class="ln">Start Date</div><div style="color:var(--gold);font-size:13px">${fmtDate(CFG.startDate)}</div></div>
+      <div class="lr"><div class="ln">Current Week</div><div style="color:var(--gold);font-size:13px">Week ${w} of 52</div></div>
+      <div class="lr"><div class="ln" style="border:0">Phase</div><div style="color:${ph.color};font-size:13px">${ph.short}</div></div>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Change Start Date</div>
+      <div class="fg"><label class="fl">Start Date</label><input type="date" class="fi" id="nSD" value="${CFG.startDate||''}"></div>
+      <button class="btn btn-gold" onclick="chStartDate()">Update Start Date</button>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Update Benchmark Scores</div>
+      ${['Helen','Cindy','Diane','Fran','Murph'].map(b=>`
+        <div class="fg" style="margin-bottom:10px">
+          <label class="fl">${b}</label>
+          <input class="fi" type="text" id="bm${b}" placeholder="e.g. 14:32 or 12 rounds" value="${(CFG.benchmarks||{})[b]||''}">
+        </div>`).join('')}
+      <button class="btn btn-gold" onclick="saveBMs()">Save Benchmarks</button>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="card-lbl" style="color:var(--red)">Danger Zone</div>
+      <button class="btn btn-red" onclick="resetAll()">⚠️ Reset All Data</button>
+      <p style="font-size:10.5px;color:var(--sub);text-align:center;margin-top:8px">Deletes all logs and settings. Cannot be undone.</p>
+    </div>
+    <div class="card">
+      <div class="card-lbl">About</div>
+      <div style="font-size:11.5px;color:var(--sub);line-height:2">
+        <div>⚔️ Roman Warrior — 12 Month Program</div>
+        <div>Based on CrossFit GPP methodology</div>
+        <div>4 Phases · 52 Weeks · 4–6 days/week</div>
+        <div>Customised for: right knee tracking, right lat weakness, bicep & calf development</div>
+        <div style="margin-top:8px;color:var(--gold)">All data stored locally on your device.</div>
+      </div>
+    </div>`;
+}
+function chStartDate(){
+  const d=document.getElementById('nSD').value;if(!d)return;
+  CFG.startDate=d;saveCFG();updateHdr();alert('✅ Start date updated!');renderSettings();
+}
+function saveBMs(){
+  CFG.benchmarks=CFG.benchmarks||{};
+  ['Helen','Cindy','Diane','Fran','Murph'].forEach(b=>{
+    const el=document.getElementById('bm'+b);if(el&&el.value)CFG.benchmarks[b]=el.value;
+  });
+  saveCFG();alert('✅ Benchmarks saved!');
+}
+function resetAll(){
+  if(confirm('⚠️ Delete ALL data? This CANNOT be undone.')&&confirm('Last warning — everything will be erased.')){
+    localStorage.removeItem('rw_cfg');localStorage.removeItem('rw_logs');location.reload();
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   BOOT
+══════════════════════════════════════════════════════ */
+window.addEventListener('load',()=>{
+  load();
+  if(CFG.setupDone){
+    document.getElementById('setup').style.display='none';
+    document.getElementById('app').style.display='block';
+    updateHdr();renderToday();
+  } else {
+    document.getElementById('setup').style.display='flex';
+    document.getElementById('app').style.display='none';
+    document.getElementById('sDate').value=new Date().toISOString().split('T')[0];
+  }
+});
+</script>
+</body>
+</html>
